@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+# One command: install gems, create the database, start the server on http://localhost:3000.
+set -e
+cd "$(dirname "$0")/.."
+bundle install
+bin/rails db:prepare
+exec bin/rails server "$@"
